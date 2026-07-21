@@ -1,7 +1,37 @@
-import { PrismaClient, UserRole, UserStatus, WorkspaceStatus, SubscriptionStatus } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
+
+const UserRole = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  CLASS_REP: 'CLASS_REP',
+  ASSISTANT_CLASS_REP: 'ASSISTANT_CLASS_REP',
+  STUDENT: 'STUDENT',
+} as const;
+
+const UserStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+} as const;
+
+const WorkspaceStatus = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  SUSPENDED: 'SUSPENDED',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  GRACE_PERIOD: 'GRACE_PERIOD',
+} as const;
+
+const SubscriptionStatus = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED',
+  GRACE_PERIOD: 'GRACE_PERIOD',
+  PENDING_RENEWAL: 'PENDING_RENEWAL',
+} as const;
 
 async function main() {
   console.log('🌱 Seeding database...');
