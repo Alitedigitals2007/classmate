@@ -20,17 +20,17 @@ export async function PATCH(request: NextRequest) {
     const data = schema.parse(body);
 
     const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user || !user.passwordHash) {
+    if (!user || !user.password) {
       return NextResponse.json({ error: 'User not found or uses social login' }, { status: 400 });
     }
 
-    const matches = await bcrypt.compare(data.currentPassword, user.passwordHash);
+    const matches = await bcrypt.compare(data.currentPassword, user.password);
     if (!matches) {
       return NextResponse.json({ error: 'Current password is incorrect' }, { status: 400 });
     }
 
     const newHash = await bcrypt.hash(data.newPassword, 12);
-    await prisma.user.update({ where: { id: userId }, data: { passwordHash: newHash } });
+    await prisma.user.update({ where: { id: userId }, data: { password: newHash } });
 
     return NextResponse.json({ success: true });
   } catch (error: any) {

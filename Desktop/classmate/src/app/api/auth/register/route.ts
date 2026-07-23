@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
           email,
           name: fullName,
           phone,
-          passwordHash,
+          password: passwordHash,
           role: UserRole.CLASS_REP,
           status: UserStatus.ACTIVE,
         },

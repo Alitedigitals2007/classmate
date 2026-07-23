@@ -27,7 +27,7 @@ export const authOptions: NextAuthConfig = {
           include: { ownedWorkspace: true },
         });
 
-        if (!user || !user.passwordHash) {
+        if (!user || !user.password) {
           throw new Error('Invalid credentials');
         }
 
@@ -39,7 +39,7 @@ export const authOptions: NextAuthConfig = {
           throw new Error('Please verify your email first');
         }
 
-        const isValid = await bcrypt.compare(creds.password, user.passwordHash);
+        const isValid = await bcrypt.compare(creds.password, user.password);
 
         if (!isValid) {
           throw new Error('Invalid credentials');

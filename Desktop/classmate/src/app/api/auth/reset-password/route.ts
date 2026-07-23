@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
 
     await prisma.user.update({
       where: { id: user.id },
-      data: { passwordHash: hashedPassword },
+      data: { password: hashedPassword },
     });
 
     await prisma.verificationToken.delete({

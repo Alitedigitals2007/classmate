@@ -1,5 +1,4 @@
 import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
@@ -43,12 +42,11 @@ async function main() {
   });
 
   if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash('admin123456', 12);
     await prisma.user.create({
       data: {
         email: superAdminEmail,
         name: 'Super Admin',
-        passwordHash,
+        password: 'admin123456',
         role: UserRole.SUPER_ADMIN,
         status: UserStatus.ACTIVE,
         emailVerified: new Date(),
@@ -66,12 +64,11 @@ async function main() {
   });
 
   if (!existingRep) {
-    const passwordHash = await bcrypt.hash('password123', 12);
     const rep = await prisma.user.create({
       data: {
         email: demoRepEmail,
         name: 'Demo Class Rep',
-        passwordHash,
+        password: 'password123',
         role: UserRole.CLASS_REP,
         status: UserStatus.ACTIVE,
         emailVerified: new Date(),
@@ -160,7 +157,6 @@ async function main() {
   });
 
   if (!existingAssistant) {
-    const passwordHash = await bcrypt.hash('password123', 12);
     const workspace = await prisma.workspace.findFirst({
       where: { slug: 'csc-301-unilag-2024' },
     });
@@ -170,7 +166,7 @@ async function main() {
         data: {
           email: demoAssistantEmail,
           name: 'Demo Assistant',
-          passwordHash,
+          password: 'password123',
           role: UserRole.ASSISTANT_CLASS_REP,
           status: UserStatus.ACTIVE,
           emailVerified: new Date(),
