@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
     "dev:lan": "next dev -H 0.0.0.0 -p 3000",
-    "build": "npx next build",
+    "build": "prisma generate && npx next build",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
