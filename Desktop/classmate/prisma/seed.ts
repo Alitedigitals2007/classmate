@@ -1,35 +1,23 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const superAdminEmail = 'admin@classmate.app';
-  const existingAdmin = await prisma.user.findUnique({
-    where: { email: superAdminEmail },
-  });
-
-  if (!existingAdmin) {
-    await prisma.user.create({
-      data: {
-        email: superAdminEmail,
-        name: 'Super Admin',
-        password: 'admin123456',
-        role: 'SUPER_ADMIN',
-        status: 'ACTIVE',
-        emailVerified: new Date(),
-      },
-    });
-    console.log('✅ Super Admin created');
-  } else {
-    console.log('ℹ️ Super Admin already exists');
+  const email = "admin@lab.ai";
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    console.log("Seed skipped — admin already exists");
+    return;
   }
+
+  const passwordHash = await bcrypt.hash("admin123456", 10);
+  await prisma.user.create({
+    data: { email, name: "Lab Admin", passwordHash },
+  });
+  console.log(`Seeded admin: ${email} / admin123456`);
 }
 
 main()
-  .catch((e) => {
-    console.error('❌ Seeding failed:', e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .catch((e) => { console.error(e); process.exit(1); })
+  .finally(async () => { await prisma.$disconnect(); });
